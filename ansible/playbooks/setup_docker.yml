@@ -1,0 +1,20 @@
+---
+- name: Installer Docker sur les serveurs cibles
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Installer les dépendances système requises
+      apt:
+        name:
+          - apt-transport-https
+          - ca-certificates
+          - curl
+          - gnupg
+        state: present
+
+    - name: Démarrer le démon Docker
+      systemd:
+        name: docker
+        state: started
+        enabled: yes

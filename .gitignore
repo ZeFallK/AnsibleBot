@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+env/
+.pytest_cache/
+
+# Variables d'environnement
+.env
+
+# Vectorstore local (ChromaDB)
+rag/vector/
+*.chroma
+
+# Logs & IDE
+*.log
+.vscode/
+.idea/
+
+# Documentation generee
+site/
