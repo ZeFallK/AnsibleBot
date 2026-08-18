@@ -1,0 +1,33 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: ansiblebot:local
+    init: true
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL_DOCKER:-http://localhost:11434}
+      LLM_MODEL: ${LLM_MODEL:-mistral:7b}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-nomic-embed-text}
+      CHROMA_PATH: /data/chroma
+      ANSIBLE_DIR: /app/ansible
+    volumes:
+      - chroma_data:/data/chroma
+      - ./ansible:/app/ansible:ro
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+
+volumes:
+  chroma_data:
