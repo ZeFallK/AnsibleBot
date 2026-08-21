@@ -1,0 +1,50 @@
+site_name: AnsibleBot
+site_description: Documentation technique et pédagogique du chatbot RAG local AnsibleBot
+site_author: AnsibleBot
+docs_dir: documentation
+site_dir: site
+
+theme:
+  name: material
+  language: fr
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.highlight
+    - search.share
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/brightness-7
+        name: Activer le mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/brightness-4
+        name: Activer le mode clair
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+
+nav:
+  - Accueil: index.md
+  - Démarrage: demarrage.md
+  - Comprendre l’architecture: architecture.md
+  - Pipeline d’ingestion: ingestion.md
+  - Moteur RAG: rag.md
+  - API REST: api.md
+  - Docker: docker.md
+  - Développement: developpement.md
+  - Glossaire: glossaire.md
